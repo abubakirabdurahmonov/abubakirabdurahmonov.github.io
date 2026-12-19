@@ -21,8 +21,10 @@ const DATA = {
       { href: "#route",    label: { en: "Route",    uz: "Yo‘lim" } },
       { href: "#projects", label: { en: "Projects", uz: "Loyihalar" } },
       { href: "#skills",   label: { en: "Skills",   uz: "Ko‘nikmalar" } },
+      { href: "#next",     label: { en: "Next stop", uz: "Keyingi bekat" } },
       { href: "#contact",  label: { en: "Contact",  uz: "Aloqa" } }
     ],
+    navLabel: { en: "Sections", uz: "Bo‘limlar" },
     languageSwitch: { en: "Language", uz: "Til" },
     sections: {
       about:     { en: "About me",   uz: "Men haqimda" },
@@ -44,6 +46,9 @@ const DATA = {
   hero: {
     firstName: "Abubakir",
     lastName: "Abdurahmonov",
+    // Photo: put the file at this path and it appears automatically.
+    // Until then a monogram of the initials ("AA") is shown.
+    photo: "assets/photo.jpg",
     location: { en: "Tashkent, Uzbekistan", uz: "Toshkent, O‘zbekiston" },
     age: 19,
     role: { en: "Management student · Technology · Business · AI", uz: "Menejment talabasi · Texnologiya · Biznes · AI" },
@@ -51,7 +56,7 @@ const DATA = {
     routeButton: { en: "My route ↓", uz: "Yo‘limni ko‘rish ↓" }
   },
 
-  // Labels on the transit map drawing in the hero.
+  // Labels for the transit map drawing (used by the previous design; kept for reuse).
   // `stops` go in this order along the line: Cashier, IELTS, TDTU, Knowledge LCC, Frontend certificate.
   map: {
     label: {

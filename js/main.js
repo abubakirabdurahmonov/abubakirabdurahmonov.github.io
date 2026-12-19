@@ -1,10 +1,14 @@
 /*
- * The Passenger — renders DATA (from data.js) into the page, in English or Uzbek.
+ * The Passenger — renders DATA (from data.js) in English or Uzbek and runs the motion.
  * No personal content here: change data.js instead.
+ * No libraries. Everything respects prefers-reduced-motion.
  */
 (function () {
   const root = document.documentElement;
   root.classList.add("js"); // shows JS-only parts (see [data-js] in style.css)
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   const LANGS = ["en", "uz"];
   const STORAGE_KEY = "lang";
@@ -22,130 +26,252 @@
   const tx = (v, l) => esc(t(v, l));
   const list = items => items.map(x => `<li>${tx(x)}</li>`).join("");
   const get = path => path.split(".").reduce((o, k) => (o == null ? o : o[k]), DATA);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  // Split text into masked words (headings) or letters (name)
+  const words = s => String(s).split(/\s+/).filter(Boolean).map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ");
+  let charIndex = 0;
+  const letters = s => [...String(s)].map(c => `<span class="ch" style="--i:${charIndex++}">${esc(c)}</span>`).join("");
 
-  // ---------- pieces ----------
-  function heroHTML(l) {
-    const h = DATA.hero;
-    const [tg, ig] = DATA.contacts;
-    return `<span class="tag">${tx(h.location, l)} · ${esc(h.age)}</span>` +
-      `<h1>${esc(h.firstName)}<br>${esc(h.lastName)}</h1>` +
+  // ---------- hero (left panel) ----------
+  const h = DATA.hero;
+  const fullName = `${h.firstName} ${h.lastName}`;
+  function introHTML(l, split) {
+    charIndex = 0;
+    const line = s => `<span class="ln"${split ? ' aria-hidden="true"' : ""}>${split ? letters(s) : esc(s)}</span>`;
+    return `<p class="loc">${tx(h.location, l)} · ${esc(h.age)}</p>` +
+      `<h1 class="name"${split ? ` aria-label="${esc(fullName)}"` : ""}>${line(h.firstName)} ${line(h.lastName)}</h1>` +
       `<p class="role">${tx(h.role, l)}</p>` +
-      `<p class="motto"><span>${tx(h.motto, l)}</span></p>` +
-      `<div class="cta"><a class="btn y" href="${esc(tg.url)}">${esc(tg.name)}</a>` +
-      `<a class="btn" href="${esc(ig.url)}">${esc(ig.name)}</a>` +
-      `<a class="btn" href="#route">${tx(h.routeButton, l)}</a></div>`;
+      `<p class="motto">${tx(h.motto, l)}</p>`;
   }
 
-  // Map label positions belong to the drawing in index.html (layout, not data).
-  // [titleX, titleY, subX, subY, textAnchor]
-  const MAP_POS = [[64, 36, 64, 54], [64, 106, 64, 124], [120, 190, 120, 207, "middle"], [274, 211, 274, 229], [150, 242, 150, 259, "middle"]];
-  const SVG_NS = "http://www.w3.org/2000/svg";
-  function svgText(x, y, text, attrs = {}) {
-    const el = document.createElementNS(SVG_NS, "text");
-    el.setAttribute("x", x); el.setAttribute("y", y);
-    for (const k in attrs) el.setAttribute(k, attrs[k]);
-    el.textContent = text;
-    return el;
-  }
-  function renderMap() {
-    const m = DATA.map, labels = [];
-    m.stops.forEach((s, i) => {
-      const [x, y, sx, sy, anchor] = MAP_POS[i];
-      const a = anchor ? { "text-anchor": anchor } : {};
-      labels.push(svgText(x, y, t(s.title), a), svgText(sx, sy, t(s.sub), { class: "s", ...a }));
-    });
-    labels.push(svgText(70, 335, t(m.now), { style: "font-weight:800" }));
-    labels.push(svgText(66, 405, t(m.next), { class: "s" }));
-    $("map-labels").replaceChildren(...labels);
-    $("map-svg").setAttribute("aria-label", t(m.label));
-    $("map-caption").textContent = t(m.caption);
+  // Warn (developer console only) if the no-JS intro in index.html drifted from data.js.
+  const norm = s => s.replace(/\s+/g, "");
+  const probe = document.createElement("div");
+  probe.innerHTML = introHTML("en", false);
+  if (norm($("intro").textContent) !== norm(probe.textContent)) {
+    console.warn("The Passenger: the English intro fallback in index.html differs from js/data.js — update index.html.");
   }
 
-  // Warn (developer console only) if the no-JS hero copy in index.html drifted from data.js.
-  const norm = s => s.replace(/\s+/g, ""); // ignore whitespace between tags
-  const tmp = document.createElement("div");
-  tmp.innerHTML = heroHTML("en");
-  if (norm($("intro").textContent) !== norm(tmp.textContent)) {
-    console.warn("The Passenger: the English hero fallback in index.html differs from js/data.js — update index.html.");
+  // Avatar: monogram now, photo if assets/photo.jpg exists
+  $("avatar").textContent = (h.firstName[0] + h.lastName[0]).toUpperCase();
+  if (h.photo) {
+    const img = new Image();
+    img.onload = () => { img.alt = ""; $("avatar").replaceChildren(img); $("avatar").classList.add("photo"); };
+    img.src = h.photo;
   }
 
   // ---------- render everything in the current language ----------
+  let first = true;
+  let countedDone = false;
   function render() {
     root.lang = lang;
 
-    // Simple texts: <el data-t="path.in.DATA">
     document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(get(el.dataset.t)); });
+    document.querySelectorAll("[data-h]").forEach(el => { el.innerHTML = words(t(get(el.dataset.h))); });
 
-    // Nav + language switch
-    $("brand").textContent = DATA.site.brand;
-    $("nav-links").innerHTML = DATA.ui.nav.map(n => `<a href="${esc(n.href)}">${tx(n.label)}</a>`).join("");
-    $("lang").setAttribute("aria-label", t(DATA.ui.languageSwitch));
-    $("lang").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-
-    // Hero + map
-    $("intro").innerHTML = heroHTML(lang);
-    renderMap();
-
-    // Numbers strip
-    $("nums").innerHTML = DATA.numbers.map(n =>
-      `<div class="rv"><b>${esc(n.value)}${n.accent ? `<em>${esc(n.accent)}</em>` : ""}</b><span>${tx(n.label)}</span></div>`
-    ).join("");
+    // Panel
+    $("intro").innerHTML = introHTML(lang, true);
+    if (!first || reduced) $("intro").querySelector(".name").classList.add("done");
+    $("nav").setAttribute("aria-label", t(DATA.ui.navLabel));
+    $("nav-links").innerHTML = DATA.ui.nav.map(n => `<li><a href="${esc(n.href)}">${tx(n.label)}</a></li>`).join("");
+    document.querySelectorAll(".lang").forEach(g => {
+      g.setAttribute("aria-label", t(DATA.ui.languageSwitch));
+      g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    });
+    $("social").querySelectorAll("a").forEach((a, i) => {
+      const c = DATA.contacts[i];
+      if (c) { a.href = c.url; a.setAttribute("aria-label", c.name); a.classList.add("mag"); }
+    });
 
     // About
     const a = DATA.about;
     $("about-text").innerHTML =
       `<p class="lead">${tx(a.lead)}</p>` +
-      a.paragraphs.map(p => `<p>${tx(p)}</p>`).join("") +
-      `<div class="pillars">${a.pillars.map(x => `<span>${tx(x)}</span>`).join("")}</div>`;
+      `<div class="prose">${a.paragraphs.map(p => `<p>${tx(p)}</p>`).join("")}</div>` +
+      `<div class="pills">${a.pillars.map(x => `<span>${tx(x)}</span>`).join("")}</div>`;
+    $("nums").innerHTML = DATA.numbers.map(n =>
+      `<div><b><span class="count" data-to="${esc(n.value)}">${countedDone || reduced ? esc(n.value) : "0"}</span>${n.accent ? `<em>${esc(n.accent)}</em>` : ""}</b><span>${tx(n.label)}</span></div>`
+    ).join("");
 
-    // The route
+    // Route
     $("stops").innerHTML = DATA.route.map(s =>
-      `<li class="rv${s.now ? " now" : ""}"><small>${tx(s.label)}</small><h3>${tx(s.title)}</h3><p>${tx(s.text)}</p><ul>${list(s.items)}</ul></li>`
+      `<li class="stop rv${s.now ? " now" : ""}"><small>${tx(s.label)}</small><h3>${tx(s.title)}</h3><p>${tx(s.text)}</p><ul class="dash">${list(s.items)}</ul></li>`
     ).join("");
 
     // Projects
     $("proj").innerHTML = DATA.projects.map(p =>
-      `<article class="card rv${p.highlight ? " hl" : ""}"><span class="st">${tx(p.status)}</span><h3>${tx(p.title)}</h3><ul>${list(p.items)}</ul></article>`
+      `<article class="card rv${p.highlight ? " hl" : ""}"><span class="st">${tx(p.status)}</span><h3>${tx(p.title)}</h3><ul class="dash">${list(p.items)}</ul></article>`
     ).join("");
 
-    // Skills
+    // Skills + languages
     $("sk").innerHTML = DATA.skills.map(s => `<div class="rv"><h3>${tx(s.name)}</h3><p>${tx(s.text)}</p></div>`).join("");
-
-    // Languages (rows go after the "Languages" heading)
     $("langs").querySelectorAll(".lg").forEach(el => el.remove());
     $("langs").insertAdjacentHTML("beforeend", DATA.languages.map(l =>
-      `<div class="lg"><span>${tx(l.name)}</span><div class="bar"><i style="width:${Number(l.level)}%"></i></div><span>${tx(l.note)}</span></div>`
+      `<div class="lg rv"><span>${tx(l.name)}</span><div class="bar"><i style="--w:${clamp(Number(l.level) || 0, 0, 100) / 100}"></i></div><span class="note">${tx(l.note)}</span></div>`
     ).join(""));
 
-    // Goals
+    // Next stop
     $("goals").innerHTML = DATA.goals.map(g => `<li class="rv">${tx(g)}</li>`).join("");
 
-    // Contact section, footer, mobile bottom buttons
+    // Contact, footer, phone dock
     const [tg, ig] = DATA.contacts;
     $("contact-cta").innerHTML =
-      `<a class="btn d" href="${esc(tg.url)}">${esc(tg.name)}</a><a class="btn" href="${esc(ig.url)}">${esc(ig.name)}</a>`;
+      `<a class="btn solid mag" href="${esc(tg.url)}">${esc(tg.name)}</a><a class="btn mag" href="${esc(ig.url)}">${esc(ig.name)}</a>`;
     $("handles").textContent = DATA.contacts.map(c => `${c.name}: ${c.handle}`).join(" · ");
-    $("copyright").textContent = `© ${DATA.site.year} ${DATA.hero.firstName} ${DATA.hero.lastName} · ${DATA.site.brand}`;
+    $("copyright").textContent = `© ${DATA.site.year} ${fullName} · ${DATA.site.brand}`;
     $("dock").innerHTML =
-      `<a class="btn y" href="${esc(tg.url)}">${esc(tg.name)}</a><a class="btn" href="${esc(ig.url)}">${esc(ig.name)}</a>`;
+      `<a class="btn solid" href="${esc(tg.url)}">${esc(tg.name)}</a><a class="btn" href="${esc(ig.url)}">${esc(ig.name)}</a>`;
+
+    bindMagnets();
+    measure();
+    current = null; // force nav/theme refresh
+    update();
   }
 
-  render();
+  // ---------- scroll: page colour, active menu item, metro line ----------
+  const sections = [...document.querySelectorAll("main section[data-theme]")];
+  let current = null;
+  let geo = null; // route geometry (station centres, px inside #route-wrap)
 
-  // Reveal-on-scroll animation (first load only)
+  function measure() {
+    const stops = [...$("stops").children];
+    if (!stops.length) { geo = null; return; }
+    const ys = stops.map(li => li.offsetTop + 14); // 14 = centre of the station dot
+    geo = { ys, y0: ys[0], y1: ys[ys.length - 1] };
+    const d = `M16 ${geo.y0} V${geo.y1}`;
+    $("rail-base").setAttribute("d", d);
+    $("rail-prog").setAttribute("d", d);
+  }
+
+  function update() {
+    ticking = false;
+    const vh = innerHeight;
+
+    // Which section is under the 40% line of the screen?
+    let idx = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= vh * 0.4) idx = i; });
+    const sec = sections[idx];
+    if (sec !== current) {
+      const prevBg = current && !reduced && smallScreen.matches ? getComputedStyle(root).getPropertyValue("--bg") : null;
+      current = sec;
+      root.dataset.theme = sec.dataset.theme;
+      if (prevBg) fadeFrom(prevBg);
+      const links = [...$("nav-links").querySelectorAll("a")];
+      links.forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + sec.id)));
+      // Phone menu: keep the active item in view (horizontal scroll only)
+      const active = links.find(a => a.getAttribute("aria-current") === "true");
+      const ul = $("nav-links");
+      if (active && ul.scrollWidth > ul.clientWidth) {
+        ul.scrollTo({ left: active.parentElement.offsetLeft - 16, behavior: reduced ? "auto" : "smooth" });
+      }
+    }
+
+    // Metro line: drawn as you scroll, the train follows, stations light up
+    if (!geo) return;
+    let p = 1;
+    if (!reduced) {
+      const top = $("route-wrap").getBoundingClientRect().top;
+      p = clamp((vh * 0.55 - top - geo.y0) / (geo.y1 - geo.y0 || 1), 0, 1);
+    }
+    const y = geo.y0 + p * (geo.y1 - geo.y0);
+    $("rail-prog").style.strokeDashoffset = String(1 - p);
+    $("train").style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+    const stops = $("stops").children;
+    geo.ys.forEach((sy, i) => stops[i] && stops[i].classList.toggle("lit", sy <= y + 1));
+  }
+
+  // Phones/tablets: fade the old colour out on a GPU layer (see .bgfade in style.css)
+  const smallScreen = matchMedia("(max-width: 1023px)");
+  function fadeFrom(color) {
+    const f = $("bgfade");
+    f.style.transition = "none";
+    f.style.background = color;
+    f.style.opacity = "1";
+    f.getBoundingClientRect(); // apply before fading
+    f.style.transition = "";
+    f.style.opacity = "0";
+  }
+
+  let ticking = false;
+  const requestUpdate = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+
+  // ---------- reveal on scroll (headings, blocks, counters) ----------
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: .12 });
-  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    io.unobserve(e.target);
+    if (e.target.id === "nums") countUp();
+  }), { threshold: .15, rootMargin: "0px 0px -8% 0px" });
+  const observeAll = () => document.querySelectorAll(".rv:not(.in), .rvh:not(.in)").forEach(el => io.observe(el));
 
-  // Language switch: re-render without replaying the animation
-  $("lang").addEventListener("click", e => {
+  // Numbers count up from 0 (once)
+  function countUp() {
+    if (countedDone || reduced) return;
+    countedDone = true;
+    const els = [...document.querySelectorAll("#nums .count")];
+    const start = performance.now(), dur = 1400;
+    const step = now => {
+      const k = clamp((now - start) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
+      els.forEach(el => {
+        const to = parseFloat(el.dataset.to);
+        el.textContent = isNaN(to) ? el.dataset.to : (k < 1 ? String(Math.round(to * e)) : el.dataset.to);
+      });
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // ---------- magnetic buttons (mouse only) ----------
+  function bindMagnets() {
+    if (!finePointer || reduced) return;
+    document.querySelectorAll(".mag").forEach(el => {
+      if (el.dataset.magBound) return;
+      el.dataset.magBound = "1";
+      let r = null;
+      el.addEventListener("pointerenter", () => { r = el.getBoundingClientRect(); });
+      el.addEventListener("pointermove", e => {
+        if (!r) r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        el.style.transform = `translate3d(${(dx * .25).toFixed(1)}px, ${(dy * .35).toFixed(1)}px, 0)`;
+      });
+      el.addEventListener("pointerleave", () => { r = null; el.style.transform = ""; });
+    });
+  }
+
+  // ---------- cursor spotlight (mouse only) ----------
+  if (finePointer && !reduced) {
+    const spot = $("spot");
+    let tx0 = innerWidth / 2, ty0 = innerHeight / 2, x = tx0, y = ty0, raf = 0;
+    const loop = () => {
+      x += (tx0 - x) * .14; y += (ty0 - y) * .14;
+      spot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      raf = (Math.abs(tx0 - x) + Math.abs(ty0 - y) > .5) ? requestAnimationFrame(loop) : 0;
+    };
+    addEventListener("pointermove", e => {
+      tx0 = e.clientX; ty0 = e.clientY;
+      spot.classList.add("on");
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => spot.classList.remove("on"));
+  }
+
+  // ---------- start ----------
+  render();
+  observeAll();
+  addEventListener("scroll", requestUpdate, { passive: true });
+  addEventListener("resize", () => { measure(); requestUpdate(); }, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); requestUpdate(); });
+  first = false;
+
+  // Language switch: re-render without replaying the entrance animations
+  document.querySelectorAll(".lang").forEach(g => g.addEventListener("click", e => {
     const b = e.target.closest("button[data-lang]");
     if (!b || b.dataset.lang === lang) return;
     lang = b.dataset.lang;
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (err) { /* ignore */ }
     io.disconnect();
+    countedDone = true; // show final numbers, don't count again
     render();
-    document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
-  });
+    document.querySelectorAll(".rv, .rvh").forEach(el => el.classList.add("in"));
+  }));
 })();

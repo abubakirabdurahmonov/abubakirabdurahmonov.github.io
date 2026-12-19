@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1440">
 <title>Abubakir Abdurahmonov — The Passenger</title>
 <meta name="description" content="Abubakir Abdurahmonov — management student at Tashkent State Technical University (TDTU), School 21 student, English teacher at Knowledge Learning Center. Technology, AI, business and data analytics.">
 <meta name="keywords" content="Abubakir Abdurahmonov, Abubakir, The Passenger, TDTU, School 21, Knowledge Learning Center, Uzbekistan, portfolio">
@@ -29,91 +30,87 @@
 {"@context":"https://schema.org","@type":"Person","name":"Abubakir Abdurahmonov","url":"https://abubakirabdurahmonov.github.io/","image":"https://abubakirabdurahmonov.github.io/assets/og-image.png","alternateName":"The Passenger","jobTitle":"Management student, English teacher","nationality":"Uzbekistan","alumniOf":[{"@type":"CollegeOrUniversity","name":"Tashkent State Technical University"},{"@type":"EducationalOrganization","name":"School 21"}],"worksFor":{"@type":"Organization","name":"Knowledge Learning Center"},"knowsLanguage":["Uzbek","English","Turkish","Russian","Tajik"],"sameAs":["https://www.instagram.com/a_janibekov1ch/","https://t.me/a_janibekovich"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="bgfade" id="bgfade" aria-hidden="true" data-js></div>
+<div class="spot" id="spot" aria-hidden="true" data-js></div>
 
-<nav><div class="wrap">
-  <a class="logo" href="#top"><i></i><span id="brand">The Passenger</span></a>
-  <div class="nav-r">
-    <div class="links" id="nav-links" data-js></div>
-    <div class="lang" id="lang" role="group" aria-label="Language" data-js><button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" data-lang="uz" aria-pressed="false">UZ</button></div>
-  </div>
-</div></nav>
+<div class="layout">
+  <!-- Left panel (sticky on computers, on top on phones) -->
+  <div class="panel">
+    <!-- No-JavaScript fallback (for Google): the English intro and links below.
+         main.js replaces them from DATA.hero / DATA.contacts in js/data.js. Keep them in sync. -->
+    <header class="top">
+      <div class="avatar" id="avatar" aria-hidden="true">AA</div>
+      <div id="intro">
+        <p class="loc">Tashkent, Uzbekistan · 19</p>
+        <h1 class="name"><span class="ln">Abubakir</span> <span class="ln">Abdurahmonov</span></h1>
+        <p class="role">Management student · Technology · Business · AI</p>
+        <p class="motto">Still learning. Still exploring.</p>
+      </div>
+    </header>
 
-<!-- Hero: the English text below is the no-JavaScript fallback (for Google).
-     main.js replaces it from DATA.hero in js/data.js. Keep the two in sync. -->
-<header class="hero" id="top"><div class="wrap">
-  <div id="intro">
-    <span class="tag">Tashkent, Uzbekistan · 19</span>
-    <h1>Abubakir<br>Abdurahmonov</h1>
-    <p class="role">Management student · Technology · Business · AI</p>
-    <p class="motto"><span>Still learning. Still exploring.</span></p>
-    <div class="cta">
-      <a class="btn y" href="https://t.me/a_janibekovich">Telegram</a>
-      <a class="btn" href="https://www.instagram.com/a_janibekov1ch/">Instagram</a>
-      <a class="btn" href="#route">My route ↓</a>
+    <nav class="nav" id="nav" aria-label="Sections" data-js>
+      <ul id="nav-links"></ul>
+      <div class="lang m" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" data-lang="uz" aria-pressed="false">UZ</button></div>
+    </nav>
+
+    <div class="panel-foot">
+      <div class="social" id="social">
+        <a href="https://t.me/a_janibekovich" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.7c-1.3.5-1.3 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM8.6 13.4l9.6-6.1c.5-.3.9-.1.5.2l-8 7.2-.3 3.4-1.8-4.7Z"/></svg></a>
+        <a href="https://www.instagram.com/a_janibekov1ch/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+      <div class="lang d" role="group" aria-label="Language" data-js><button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" data-lang="uz" aria-pressed="false">UZ</button></div>
     </div>
   </div>
-  <figure class="map" style="margin:0" data-js>
-    <svg viewBox="0 0 420 430" role="img" id="map-svg">
-      <path d="M40 30 V120 Q40 150 70 150 H220 Q250 150 250 180 V250 Q250 280 220 280 H70 Q40 280 40 310 V340" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" style="color:var(--line)"/>
-      <path d="M40 340 V400" fill="none" stroke="currentColor" stroke-width="10" stroke-dasharray="4 14" stroke-linecap="round" style="color:var(--mute)"/>
-      <g stroke="currentColor" stroke-width="5" style="color:var(--line)" fill="var(--bg)">
-        <circle cx="40" cy="40" r="11"/><circle cx="40" cy="110" r="11"/><circle cx="150" cy="150" r="11"/><circle cx="250" cy="215" r="11"/><circle cx="150" cy="280" r="11"/>
-      </g>
-      <circle cx="40" cy="330" r="16" fill="#ffe600" stroke="#111" stroke-width="5"/>
-      <circle cx="40" cy="400" r="11" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="4 5" style="color:var(--mute)"/>
-      <g id="map-labels"><!-- labels from DATA.map --></g>
-    </svg>
-    <figcaption id="map-caption"></figcaption>
-  </figure>
-</div></header>
 
-<!-- Filled from DATA.numbers -->
-<div class="nums" data-js><div class="wrap" id="nums"></div></div>
+  <!-- Sections. All text comes from js/data.js; data-theme picks the page colour. -->
+  <main id="main">
+    <section class="sec" id="about" data-theme="about" data-js>
+      <div class="sec-h"><span class="no">01</span><h2 class="rvh" data-h="ui.sections.about"></h2></div>
+      <div class="rv" id="about-text"></div>
+      <div class="nums rv" id="nums"></div>
+    </section>
 
-<!-- Filled from DATA.about -->
-<section class="about" id="about" data-js><div class="wrap">
-  <h2 class="rv" data-t="ui.sections.about"></h2>
-  <div class="rv" id="about-text"></div>
-</div></section>
+    <section class="sec" id="route" data-theme="route" data-js>
+      <div class="sec-h"><span class="no">02</span><h2 class="rvh" data-h="ui.sections.route"></h2></div>
+      <div class="route-wrap" id="route-wrap">
+        <svg class="rail" aria-hidden="true"><path class="base" id="rail-base"/><path class="prog" id="rail-prog" pathLength="1"/></svg>
+        <div class="train" id="train" aria-hidden="true"></div>
+        <ol class="stops" id="stops"></ol>
+      </div>
+    </section>
 
-<!-- Filled from DATA.route -->
-<section class="route" id="route" data-js><div class="wrap">
-  <h2 class="rv" data-t="ui.sections.route"></h2>
-  <ol class="stops" id="stops"></ol>
-</div></section>
+    <section class="sec" id="projects" data-theme="projects" data-js>
+      <div class="sec-h"><span class="no">03</span><h2 class="rvh" data-h="ui.sections.projects"></h2></div>
+      <div class="cards" id="proj"></div>
+    </section>
 
-<!-- Filled from DATA.projects -->
-<section id="projects" data-js><div class="wrap">
-  <h2 class="rv" data-t="ui.sections.projects"></h2>
-  <div class="grid" id="proj"></div>
-</div></section>
+    <section class="sec" id="skills" data-theme="skills" data-js>
+      <div class="sec-h"><span class="no">04</span><h2 class="rvh" data-h="ui.sections.skills"></h2></div>
+      <div class="sk" id="sk"></div>
+      <div class="langs" id="langs"><h3 class="rv" data-t="ui.sections.languages"></h3></div>
+    </section>
 
-<!-- Filled from DATA.skills and DATA.languages -->
-<section class="skills" id="skills" data-js><div class="wrap">
-  <h2 class="rv" data-t="ui.sections.skills"></h2>
-  <div class="sk" id="sk"></div>
-  <div class="langs" id="langs"><h3 style="font-size:24px;margin-bottom:10px" data-t="ui.sections.languages"></h3></div>
-</div></section>
+    <section class="sec" id="next" data-theme="next" data-js>
+      <div class="sec-h"><span class="no">05</span><h2 class="rvh" data-h="ui.sections.goals"></h2></div>
+      <ul class="goals" id="goals"></ul>
+    </section>
 
-<!-- Filled from DATA.goals -->
-<section class="next" data-js><div class="wrap">
-  <h2 class="rv" data-t="ui.sections.goals"></h2>
-  <ul class="goals" id="goals"></ul>
-</div></section>
+    <section class="sec contact" id="contact" data-theme="contact" data-js>
+      <span class="sec-h"><span class="no">06</span></span>
+      <h2 class="big rvh" data-h="contact.heading"></h2>
+      <p class="txt rv" data-t="contact.text"></p>
+      <div class="cta rv" id="contact-cta"></div>
+      <p class="handles" id="handles"></p>
+      <footer><span id="copyright"></span><span data-t="hero.location"></span></footer>
+    </section>
+  </main>
+</div>
 
-<!-- Filled from DATA.contact and DATA.contacts -->
-<section class="contact" id="contact" data-js><div class="wrap">
-  <h2 data-t="contact.heading"></h2>
-  <p data-t="contact.text"></p>
-  <div class="cta" id="contact-cta"></div>
-  <p class="handle" id="handles"></p>
-</div></section>
-
-<footer data-js><div class="wrap"><span id="copyright"></span><span data-t="hero.location"></span></div></footer>
 <div class="dock" id="dock" data-js></div>
 
 <script src="js/data.js"></script>

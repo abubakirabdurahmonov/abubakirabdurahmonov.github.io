@@ -3,7 +3,8 @@
 Abubakir Abdurahmonovning shaxsiy portfolio sayti. Sayt ikki tilda ishlaydi: inglizcha va o‘zbekcha.
 Sayt manzili: **https://abubakirabdurahmonov.github.io/**
 
-Dizayni metro xaritasiga o‘xshaydi: oq-qora ranglar, bitta sariq aksent (`#ffe600`) va Hanken Grotesk shrifti.
+Dizayn: kompyuterda chapda qotib turadigan panel (ism, menyu, havolalar), o‘ngda bo‘limlar.
+Har bir bo‘limning o‘z rangi bor va sahifa aylantirilganda fon silliq almashadi. Shriftlar: Space Grotesk va Inter.
 
 Sayt oddiy HTML, CSS va JavaScript'da yozilgan. Framework ham, yig‘ish (build) jarayoni ham yo‘q:
 `index.html` faylini brauzerda ochsangiz kifoya.
@@ -19,6 +20,7 @@ assets/
   favicon.svg           Brauzer yorlig‘idagi belgi (sariq doira)
   apple-touch-icon.png  iPhone bosh ekraniga qo‘shilganda chiqadigan belgi
   og-image.png          Telegram/Instagram/Facebook'da havola ulashilganda chiqadigan rasm
+  photo.jpg             (ixtiyoriy) sizning rasmingiz — qo‘ysangiz, "AA" belgisi o‘rnida chiqadi
 robots.txt        Qidiruv tizimlariga ruxsat va sitemap manzili
 sitemap.xml       Google uchun sahifalar ro‘yxati
 google6284758edf4702b0.html   Google Search Console tasdig‘i — O‘CHIRMANG
@@ -42,9 +44,10 @@ Misollar:
 - **Yangi loyiha qo‘shish** — `projects` ro‘yxatiga yangi `{ title, status, items }` qo‘shing.
 - **Yo‘lga yangi bekat** — `route` ro‘yxatining boshiga qo‘shing va `now: true` ni yangi bekatga o‘tkazing.
 - **Til darajasi** — `languages` dagi `level` (0–100) chiziq uzunligini belgilaydi.
+- **Rasm** — kvadrat rasmni `assets/photo.jpg` nomi bilan qo‘ying (kamida 400×400 piksel). U avtomatik chiqadi.
 
 Uchta joyni qo‘lda ham tekshirish kerak, chunki ular `index.html` ichida turadi:
-1. **Sahifa boshidagi inglizcha matn** (ism, rol, shior, havolalar). Bu JavaScript o‘chiq bo‘lganda
+1. **Chap paneldagi inglizcha matn** (shahar, ism, rol, shior) va Telegram/Instagram havolalari. Bu JavaScript o‘chiq bo‘lganda
    va Google uchun zaxira nusxa. `data.js` dagi `hero` ni o‘zgartirsangiz, buni ham yangilang
    (unutsangiz, brauzer konsolida ogohlantirish chiqadi).
 2. **Meta teglar va JSON-LD** (`<head>` ichida) — Google va ulashish kartalari uchun.
