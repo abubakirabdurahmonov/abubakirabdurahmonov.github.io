@@ -1,0 +1,129 @@
+/* ===== Base ===== */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111,#f2f2ee);--mute:light-dark(#5b5b57,#a8a8a2);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#111,#f2f2ee);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(30px,5vw,46px);margin-bottom:28px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,9vw,110px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid var(--line);text-decoration:none;font-weight:700;border-radius:999px}
+.btn.y{background:var(--y);border-color:var(--y);color:#111}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.rv{transition:opacity .7s,transform .7s}.js .rv:not(.in){opacity:0;transform:translateY(24px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Nav ===== */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--plane)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--y);border:3px solid var(--line)}
+.links{display:flex;gap:22px;overflow-x:auto}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;white-space:nowrap;padding:10px 0}
+.links a:hover{color:var(--ink)}
+@media(max-width:720px){.links{display:none}}
+
+/* ===== Hero ===== */
+.hero{padding-top:clamp(40px,7vw,80px);padding-bottom:clamp(40px,6vw,70px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.tag{display:inline-block;background:var(--plane);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;margin-bottom:22px}
+.hero h1{font-size:clamp(44px,8vw,88px);font-weight:800;letter-spacing:-.04em}
+.role{font-size:clamp(18px,2.2vw,22px);color:var(--mute);margin:20px 0 10px}
+.motto{font-size:clamp(20px,2.6vw,26px);font-weight:700;margin:0 0 30px}
+.motto span{background:var(--y);color:#111;padding:0 6px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.map{background:var(--plane);border-radius:28px;padding:clamp(16px,3vw,28px)}
+.map svg{width:100%;height:auto;display:block}
+.map text{fill:var(--ink);font:600 15px "Hanken Grotesk",sans-serif}
+.map .s{fill:var(--mute);font-weight:400;font-size:13px}
+.map figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+/* two-column hero: keep the long surname inside its column (does not touch the map) */
+@media(min-width:861px){.hero h1{font-size:clamp(44px,6.6vw,86px)}}
+
+/* ===== Numbers ===== */
+.nums{background:var(--ink);color:var(--bg);padding:clamp(36px,5vw,56px) 0}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.nums b{display:block;font-size:clamp(36px,5vw,60px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.nums b em{font-style:normal;color:var(--y)}
+.nums span{font-size:15px;opacity:.75}
+@media(max-width:720px){.nums .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== About ===== */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
+.about p{margin:0 0 18px;max-width:66ch}
+.about .lead{font-size:clamp(21px,2.6vw,28px);line-height:1.3;font-weight:500}
+.pillars{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pillars span{border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+
+/* ===== Route ===== */
+.route{background:var(--plane)}
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stops::before{content:"";position:absolute;left:13px;top:10px;bottom:10px;width:6px;background:var(--line);border-radius:3px}
+.stops>li{position:relative;padding:0 0 40px 60px}
+.stops>li:last-child{padding-bottom:0}
+.stops>li::before{content:"";position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:50%;background:var(--bg);border:5px solid var(--line);box-sizing:border-box}
+.stops>li.now::before{background:var(--y);border-color:#111}
+.stops small{color:var(--mute);font-weight:600;font-size:14px}
+.stops h3{font-size:clamp(22px,3vw,30px);margin:4px 0 8px}
+.stops p{margin:0;max-width:66ch}
+.stops ul{margin:10px 0 0;padding-left:20px;color:var(--mute)}
+
+/* ===== Projects ===== */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{border:2px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card.hl{background:var(--y);border-color:var(--y);color:#111}
+.card h3{font-size:24px}
+.card .st{font-size:14px;font-weight:700;align-self:flex-start;border:2px solid currentColor;border-radius:999px;padding:3px 12px}
+.card ul{margin:0;padding-left:20px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+/* ===== Skills & languages ===== */
+.skills{background:var(--ink);color:var(--bg)}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
+.sk h3{font-size:16px;color:var(--y);margin-bottom:8px}
+.sk p{margin:0;font-size:16px;opacity:.85}
+.langs{margin-top:64px;display:grid;gap:14px;max-width:760px}
+.lg{display:grid;grid-template-columns:110px minmax(0,1fr) 150px;gap:16px;align-items:center;font-size:16px}
+.bar{height:10px;background:color-mix(in srgb,var(--bg) 18%,transparent);border-radius:5px}
+.bar i{display:block;height:100%;background:var(--y);border-radius:5px}
+.lg span:last-child{opacity:.7;font-size:14px}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lg{grid-template-columns:90px minmax(0,1fr)}.lg span:last-child{grid-column:2}}
+
+/* ===== Next stop (goals) ===== */
+.next .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.goals li{padding:18px 0;border-bottom:2px solid var(--plane);font-size:clamp(18px,2.2vw,22px);font-weight:500;display:flex;gap:16px}
+.goals li::before{content:"→";font-weight:800}
+@media(max-width:860px){.next .wrap{grid-template-columns:1fr}}
+
+/* ===== Contact, footer, mobile dock ===== */
+.contact{background:var(--y);color:#111;text-align:center}
+.contact h2{font-size:clamp(36px,7vw,72px);font-weight:800}
+.contact p{font-size:19px;margin:0 auto 32px;max-width:52ch}
+.contact .cta{justify-content:center}
+.contact .btn{border-color:#111;color:#111}
+.contact .btn.d{background:#111;color:var(--y)}
+.handle{margin-top:24px;font-size:16px}
+footer{padding:28px 0 100px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.dock{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:20}
+.dock a{flex:1;justify-content:center;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dock a.y{background:var(--y);color:#111;border-color:var(--y)}
+@media(max-width:720px){.dock{display:flex}}
+
+/* ===== Language switch (EN | UZ) ===== */
+.nav-r{display:flex;align-items:center;gap:22px}
+.lang{display:flex;align-items:center;gap:2px;border:2px solid var(--line);border-radius:999px;padding:3px;font-size:14px;font-weight:700;flex:none}
+.lang button{font:inherit;color:inherit;background:none;border:0;border-radius:999px;min-width:40px;min-height:34px;padding:0 10px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--y);color:#111}
+.lang span{color:var(--mute);font-weight:500}
+.lang button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+
+/* ===== Without JavaScript: show only the hero text (name, role, contacts) ===== */
+html:not(.js) [data-js]{display:none}
+html:not(.js) .hero .wrap{grid-template-columns:1fr}
