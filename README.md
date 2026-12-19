@@ -21,6 +21,7 @@ assets/
   og-image.png          Telegram/Instagram/Facebook'da havola ulashilganda chiqadigan rasm
 robots.txt        Qidiruv tizimlariga ruxsat va sitemap manzili
 sitemap.xml       Google uchun sahifalar ro‘yxati
+google6284758edf4702b0.html   Google Search Console tasdig‘i — O‘CHIRMANG
 CLAUDE.md         Claude (AI yordamchi) uchun loyiha qoidalari
 ```
 

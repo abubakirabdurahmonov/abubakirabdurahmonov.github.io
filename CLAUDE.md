@@ -11,6 +11,7 @@ js/data.js      ALL page text and personal data, every text as { en, uz }
 js/main.js      renders DATA in the current language, EN | UZ switch, reveal-on-scroll
 assets/         favicon.svg, apple-touch-icon.png, og-image.png (1200x630)
 robots.txt, sitemap.xml   SEO
+google6284758edf4702b0.html   Google Search Console ownership file — never delete or edit
 README.md       for the owner (in Uzbek): how to edit and deploy
 ```
 Open `index.html` directly in a browser — there is no build step.
