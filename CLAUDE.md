@@ -1,6 +1,6 @@
 # The Passenger — personal portfolio of Abubakir Abdurahmonov
 
-Bilingual (English / Uzbek) static portfolio, deployed to GitHub Pages at `https://USERNAME.github.io/`.
+Bilingual (English / Uzbek) static portfolio, deployed to GitHub Pages at `https://abubakirabdurahmonov.github.io/` (repo `abubakirabdurahmonov/abubakirabdurahmonov.github.io`, branch `main`, root folder).
 
 ## Structure
 ```
@@ -28,4 +28,4 @@ Open `index.html` directly in a browser — there is no build step.
 6. **No invented achievements.** Never add or embellish facts: no made-up projects, certificates, scores, job titles, dates, numbers, clients or testimonials — in either language. Translations must not add claims. If something is missing or unclear, ask — leave it out rather than guess.
 7. **Keep the design.** Monochrome "transit map" look with one yellow accent (`--y: #ffe600`), light/dark via `light-dark()` (follows the system), Hanken Grotesk. Don't change the design or wording unless asked.
 8. **Keep it accessible and responsive.** Respect `prefers-reduced-motion`, keep visible focus styles, meaningful `aria-label`s (translated), the EN | UZ switch visible on mobile, and the mobile dock under 720px. Check 375px and 1280px, both languages, light and dark: nothing may overflow the screen, map labels must not overlap.
-9. **Site URL placeholder.** `USERNAME` in `index.html` (canonical, og:url, og:image, twitter:image, JSON-LD), `sitemap.xml` and `robots.txt` is replaced by the owner's GitHub username. Update `<lastmod>` in `sitemap.xml` when content changes.
+9. **Site URL.** `https://abubakirabdurahmonov.github.io/` is written in `index.html` (canonical, og:url, og:image, twitter:image, JSON-LD `url` and `image`), `sitemap.xml` and `robots.txt`. If the address ever changes, change all of them. Update `<lastmod>` in `sitemap.xml` when content changes.

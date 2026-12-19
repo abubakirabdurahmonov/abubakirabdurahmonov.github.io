@@ -1,6 +1,8 @@
 # The Passenger
 
 Abubakir Abdurahmonovning shaxsiy portfolio sayti. Sayt ikki tilda ishlaydi: inglizcha va o‘zbekcha.
+Sayt manzili: **https://abubakirabdurahmonov.github.io/**
+
 Dizayni metro xaritasiga o‘xshaydi: oq-qora ranglar, bitta sariq aksent (`#ffe600`) va Hanken Grotesk shrifti.
 
 Sayt oddiy HTML, CSS va JavaScript'da yozilgan. Framework ham, yig‘ish (build) jarayoni ham yo‘q:
@@ -67,7 +69,11 @@ Muhim qoida: saytga faqat haqiqiy faktlarni yozing. O‘ylab topilgan yutuq, raq
 7. (Ixtiyoriy) [Google Search Console](https://search.google.com/search-console)'ga saytni qo‘shing
    va `sitemap.xml` ni yuboring — Google saytni tezroq topadi.
 
-### USERNAME qayerlarda turibdi
+### Sayt manzili qayerlarda yozilgan
+
+Bu loyihada `USERNAME` allaqachon `abubakirabdurahmonov` ga almashtirilgan.
+Manzil o‘zgarsa (masalan, boshqa akkauntga ko‘chirilsa), quyidagi joylarni yangilang.
+Yangi loyihada esa `USERNAME` o‘rniga o‘z nomingizni yozasiz:
 
 | Fayl | Nima |
 |---|---|
