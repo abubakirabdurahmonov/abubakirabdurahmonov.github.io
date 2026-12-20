@@ -4,7 +4,7 @@ Abubakir Abdurahmonovning shaxsiy portfolio sayti. Sayt ikki tilda ishlaydi: ing
 Sayt manzili: **https://abubakirabdurahmonov.github.io/**
 
 Dizayn: kompyuterda chapda qotib turadigan panel (ism, menyu, havolalar), o‘ngda bo‘limlar.
-Har bir bo‘limning o‘z rangi bor va sahifa aylantirilganda fon silliq almashadi. Shriftlar: Space Grotesk va Inter.
+Butun sayt bitta to‘q ko‘k palitrada, aksent — sovuq ko‘k (`#4C8DFF`). Shriftlar: Manrope va Inter.
 
 Sayt oddiy HTML, CSS va JavaScript'da yozilgan. Framework ham, yig‘ish (build) jarayoni ham yo‘q:
 `index.html` faylini brauzerda ochsangiz kifoya.
@@ -17,7 +17,7 @@ css/style.css     Barcha dizayn (ranglar, shriftlar, joylashuv)
 js/data.js        BARCHA matn va shaxsiy ma’lumot — ikki tilda
 js/main.js        data.js dagi ma’lumotni sahifaga chiqaradi, tilni almashtiradi
 assets/
-  favicon.svg           Brauzer yorlig‘idagi belgi (sariq doira)
+  favicon.svg           Brauzer yorlig‘idagi belgi (to‘q fonda ko‘k halqa)
   apple-touch-icon.png  iPhone bosh ekraniga qo‘shilganda chiqadigan belgi
   og-image.png          Telegram/Instagram/Facebook'da havola ulashilganda chiqadigan rasm
   photo.jpg             (ixtiyoriy) sizning rasmingiz — qo‘ysangiz, "AA" belgisi o‘rnida chiqadi

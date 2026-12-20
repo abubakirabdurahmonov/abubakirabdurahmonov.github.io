@@ -1,14 +1,14 @@
 /*
  * The Passenger — renders DATA (from data.js) in English or Uzbek and runs the motion.
  * No personal content here: change data.js instead.
- * No libraries. Everything respects prefers-reduced-motion.
+ * No libraries. One easing for all motion (see --ease in style.css).
+ * Everything respects prefers-reduced-motion.
  */
 (function () {
   const root = document.documentElement;
   root.classList.add("js"); // shows JS-only parts (see [data-js] in style.css)
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   const LANGS = ["en", "uz"];
   const STORAGE_KEY = "lang";
@@ -27,8 +27,7 @@
   const list = items => items.map(x => `<li>${tx(x)}</li>`).join("");
   const get = path => path.split(".").reduce((o, k) => (o == null ? o : o[k]), DATA);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  // Split text into masked words (headings) or letters (name)
-  const words = s => String(s).split(/\s+/).filter(Boolean).map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ");
+  // Split the name into letters for the mask reveal
   let charIndex = 0;
   const letters = s => [...String(s)].map(c => `<span class="ch" style="--i:${charIndex++}">${esc(c)}</span>`).join("");
 
@@ -67,7 +66,6 @@
     root.lang = lang;
 
     document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(get(el.dataset.t)); });
-    document.querySelectorAll("[data-h]").forEach(el => { el.innerHTML = words(t(get(el.dataset.h))); });
 
     // Panel
     $("intro").innerHTML = introHTML(lang, true);
@@ -80,7 +78,7 @@
     });
     $("social").querySelectorAll("a").forEach((a, i) => {
       const c = DATA.contacts[i];
-      if (c) { a.href = c.url; a.setAttribute("aria-label", c.name); a.classList.add("mag"); }
+      if (c) { a.href = c.url; a.setAttribute("aria-label", c.name); }
     });
 
     // About
@@ -116,20 +114,19 @@
     // Contact, footer, phone dock
     const [tg, ig] = DATA.contacts;
     $("contact-cta").innerHTML =
-      `<a class="btn solid mag" href="${esc(tg.url)}">${esc(tg.name)}</a><a class="btn mag" href="${esc(ig.url)}">${esc(ig.name)}</a>`;
-    $("handles").textContent = DATA.contacts.map(c => `${c.name}: ${c.handle}`).join(" · ");
+      `<a class="btn solid" href="${esc(tg.url)}">${esc(tg.name)}</a><a class="btn" href="${esc(ig.url)}">${esc(ig.name)}</a>`;
+    $("handles").innerHTML = DATA.contacts.map(c => `${esc(c.name)}: <a href="${esc(c.url)}">${esc(c.handle)}</a>`).join(" · ");
     $("copyright").textContent = `© ${DATA.site.year} ${fullName} · ${DATA.site.brand}`;
     $("dock").innerHTML =
       `<a class="btn solid" href="${esc(tg.url)}">${esc(tg.name)}</a><a class="btn" href="${esc(ig.url)}">${esc(ig.name)}</a>`;
 
-    bindMagnets();
     measure();
-    current = null; // force nav/theme refresh
+    current = null; // force active menu refresh
     update();
   }
 
-  // ---------- scroll: page colour, active menu item, metro line ----------
-  const sections = [...document.querySelectorAll("main section[data-theme]")];
+  // ---------- scroll: active menu item, metro line ----------
+  const sections = [...document.querySelectorAll("main section")];
   let current = null;
   let geo = null; // route geometry (station centres, px inside #route-wrap)
 
@@ -152,10 +149,7 @@
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= vh * 0.4) idx = i; });
     const sec = sections[idx];
     if (sec !== current) {
-      const prevBg = current && !reduced && smallScreen.matches ? getComputedStyle(root).getPropertyValue("--bg") : null;
       current = sec;
-      root.dataset.theme = sec.dataset.theme;
-      if (prevBg) fadeFrom(prevBg);
       const links = [...$("nav-links").querySelectorAll("a")];
       links.forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + sec.id)));
       // Phone menu: keep the active item in view (horizontal scroll only)
@@ -180,18 +174,6 @@
     geo.ys.forEach((sy, i) => stops[i] && stops[i].classList.toggle("lit", sy <= y + 1));
   }
 
-  // Phones/tablets: fade the old colour out on a GPU layer (see .bgfade in style.css)
-  const smallScreen = matchMedia("(max-width: 1023px)");
-  function fadeFrom(color) {
-    const f = $("bgfade");
-    f.style.transition = "none";
-    f.style.background = color;
-    f.style.opacity = "1";
-    f.getBoundingClientRect(); // apply before fading
-    f.style.transition = "";
-    f.style.opacity = "0";
-  }
-
   let ticking = false;
   const requestUpdate = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 
@@ -202,16 +184,17 @@
     io.unobserve(e.target);
     if (e.target.id === "nums") countUp();
   }), { threshold: .15, rootMargin: "0px 0px -8% 0px" });
-  const observeAll = () => document.querySelectorAll(".rv:not(.in), .rvh:not(.in)").forEach(el => io.observe(el));
+  const observeAll = () => document.querySelectorAll(".rv:not(.in)").forEach(el => io.observe(el));
 
   // Numbers count up from 0 (once)
   function countUp() {
     if (countedDone || reduced) return;
     countedDone = true;
     const els = [...document.querySelectorAll("#nums .count")];
-    const start = performance.now(), dur = 1400;
+    const start = performance.now(), dur = 700;
     const step = now => {
-      const k = clamp((now - start) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
+      // ease-out quint ≈ cubic-bezier(0.22, 1, 0.36, 1), the site's single easing
+      const k = clamp((now - start) / dur, 0, 1), e = 1 - Math.pow(1 - k, 5);
       els.forEach(el => {
         const to = parseFloat(el.dataset.to);
         el.textContent = isNaN(to) ? el.dataset.to : (k < 1 ? String(Math.round(to * e)) : el.dataset.to);
@@ -219,40 +202,6 @@
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-  }
-
-  // ---------- magnetic buttons (mouse only) ----------
-  function bindMagnets() {
-    if (!finePointer || reduced) return;
-    document.querySelectorAll(".mag").forEach(el => {
-      if (el.dataset.magBound) return;
-      el.dataset.magBound = "1";
-      let r = null;
-      el.addEventListener("pointerenter", () => { r = el.getBoundingClientRect(); });
-      el.addEventListener("pointermove", e => {
-        if (!r) r = el.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate3d(${(dx * .25).toFixed(1)}px, ${(dy * .35).toFixed(1)}px, 0)`;
-      });
-      el.addEventListener("pointerleave", () => { r = null; el.style.transform = ""; });
-    });
-  }
-
-  // ---------- cursor spotlight (mouse only) ----------
-  if (finePointer && !reduced) {
-    const spot = $("spot");
-    let tx0 = innerWidth / 2, ty0 = innerHeight / 2, x = tx0, y = ty0, raf = 0;
-    const loop = () => {
-      x += (tx0 - x) * .14; y += (ty0 - y) * .14;
-      spot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      raf = (Math.abs(tx0 - x) + Math.abs(ty0 - y) > .5) ? requestAnimationFrame(loop) : 0;
-    };
-    addEventListener("pointermove", e => {
-      tx0 = e.clientX; ty0 = e.clientY;
-      spot.classList.add("on");
-      if (!raf) raf = requestAnimationFrame(loop);
-    }, { passive: true });
-    document.addEventListener("pointerleave", () => spot.classList.remove("on"));
   }
 
   // ---------- start ----------
@@ -272,6 +221,6 @@
     io.disconnect();
     countedDone = true; // show final numbers, don't count again
     render();
-    document.querySelectorAll(".rv, .rvh").forEach(el => el.classList.add("in"));
+    document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
   }));
 })();
