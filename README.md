@@ -96,3 +96,14 @@ macOS'da:
 ```bash
 sed -i '' 's/USERNAME/myname/g' index.html sitemap.xml robots.txt
 ```
+
+## Eski dizaynga qaytish
+
+Birinchi (sariq, oq-qora) dizayn `v1-original` belgisi bilan saqlangan. Unga qaytish uchun loyiha papkasida bitta buyruq:
+
+```bash
+git revert --no-edit v1-original..HEAD && git push
+```
+
+Bu tarixni o‘chirmaydi: yangi dizayn o‘zgarishlarini bekor qiluvchi commitlar qo‘shadi, shuning uchun keyin yana qaytarish mumkin.
+Diqqat: bu `v1-original` dan keyingi barcha o‘zgarishlarni qaytaradi (keyin `data.js` ga qo‘shilgan yangi ma’lumotlar ham).
