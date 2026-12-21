@@ -98,7 +98,7 @@
 
     // Projects
     $("proj").innerHTML = DATA.projects.map(p =>
-      `<article class="card rv${p.highlight ? " hl" : ""}"><span class="st">${tx(p.status)}</span><h3>${tx(p.title)}</h3><ul class="dash">${list(p.items)}</ul></article>`
+      `<article class="card rv${p.highlight ? " hl" : ""}"><span class="st">${tx(p.status)}</span><h3>${tx(p.title)}</h3><ul class="dash">${list(p.items)}</ul>${p.link ? `<a class="more" href="${esc(p.link.url)}">${tx(p.link.label)}</a>` : ""}</article>`
     ).join("");
 
     // Skills + languages

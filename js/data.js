@@ -196,6 +196,15 @@ const DATA = {
       ]
     },
     {
+      title: { en: "Games: chess, checkers, tic-tac-toe", uz: "O‘yinlar: shaxmat, shashka, X-O" },
+      status: { en: "Live", uz: "Onlayn" },
+      items: [
+        { en: "Telegram Mini App", uz: "Telegram Mini App" },
+        { en: "Play online with a friend", uz: "Do‘stingiz bilan onlayn o‘ynang" }
+      ],
+      link: { url: "oyin/", label: { en: "Play ↗", uz: "O‘ynash ↗" } }
+    },
+    {
       title: "The Passenger",
       status: { en: "Live", uz: "Onlayn" },
       items: [

@@ -217,6 +217,8 @@ h2, h3, .role, .lead { text-wrap: balance; } /* no lonely last word */
   font: 600 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase;
 }
 .card.hl .st { color: var(--accent); border-color: var(--accent); }
+.card .more { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .4s var(--ease); }
+.card .more:hover { border-color: var(--accent); }
 .card h3 { font-size: 21px; line-height: 1.3; margin-bottom: 14px; }
 .card ul { display: grid; gap: 6px; color: var(--mute); font-size: 15.5px; }
 @media (hover: hover) and (pointer: fine) {
